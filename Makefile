@@ -1,4 +1,4 @@
-.PHONY: help install install-dev test lint format clean build publish bump-patch bump-minor bump-major release act-test act-publish act-list
+.PHONY: help install install-dev test lint format clean build act-test act-publish act-list
 
 help:
 	@echo "Available targets:"
@@ -9,14 +9,6 @@ help:
 	@echo "  format        - Format code"
 	@echo "  clean         - Clean build artifacts"
 	@echo "  build         - Build distribution packages"
-	@echo "  bump-patch    - Bump patch version (0.1.0 -> 0.1.1)"
-	@echo "  bump-minor    - Bump minor version (0.1.0 -> 0.2.0)"
-	@echo "  bump-major    - Bump major version (0.1.0 -> 1.0.0)"
-	@echo "  publish-test  - Publish to Test PyPI"
-	@echo "  publish-prod  - Publish to PyPI"
-	@echo "  release-patch - Complete patch release workflow"
-	@echo "  release-minor - Complete minor release workflow"
-	@echo "  release-major - Complete major release workflow"
 	@echo "  act-test      - Run tests workflow locally with act (Python 3.11/Ubuntu)"
 	@echo "  act-publish   - Run publish workflow locally with act"
 	@echo "  act-list      - List all available workflows and jobs"
@@ -28,10 +20,12 @@ install-dev:
 	pip install -e ".[dev]"
 
 test:
-	pytest tests/ -v --cov=src/proxmox_cli --cov-report=term-missing
+	pytest
 
 lint:
-	flake8 src/proxmox_cli tests/
+	black --check src/proxmox_cli tests
+	isort --check-only src/proxmox_cli tests
+	flake8 src/proxmox_cli tests
 	mypy src/proxmox_cli
 
 format:
@@ -49,31 +43,9 @@ clean:
 	rm -rf htmlcov/
 
 build: clean
+	pip install --upgrade build twine
 	python -m build
-
-bump-patch:
-	./scripts/bump_version.sh patch
-
-bump-minor:
-	./scripts/bump_version.sh minor
-
-bump-major:
-	./scripts/bump_version.sh major
-
-publish-test:
-	./scripts/publish.sh test
-
-publish-prod:
-	./scripts/publish.sh prod
-
-release-patch:
-	./scripts/release.sh patch
-
-release-minor:
-	./scripts/release.sh minor
-
-release-major:
-	./scripts/release.sh major
+	twine check --strict dist/*
 
 # Act (local GitHub Actions) targets
 act-test:

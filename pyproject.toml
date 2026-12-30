@@ -1,14 +1,15 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "proxmox-cli"
-version = "0.4.2"
+dynamic = ["version"]
 description = "A command-line interface for Proxmox Virtual Environment"
 readme = "README.md"
-requires-python = ">=3.8"
-license = {text = "MIT"}
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     {name = "Ralph Brynard", email = "ralph@thebrynards.me"}
 ]
@@ -17,13 +18,12 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Intended Audience :: System Administrators",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: System :: Systems Administration",
     "Topic :: Utilities",
 ]
@@ -38,21 +38,22 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=7.0.0",
-    "pytest-cov>=4.0.0",
-    "black>=22.0.0",
-    "flake8>=5.0.0",
-    "mypy>=0.990",
-    "isort>=5.11.0",
-    "bump-my-version>=0.15.0",
-    "build>=0.10.0",
-    "twine>=4.0.0",
+    "pytest>=9.0",
+    "pytest-cov>=7.0",
+    # Black changes its style once a year, so the year is pinned.
+    "black>=26.1,<27",
+    "flake8>=7.0",
+    "mypy>=2.0",
+    "isort>=9.0",
+    "types-PyYAML",
+    "types-tabulate",
 ]
 
 [project.urls]
 Homepage = "https://github.com/rwgb/proxmox.cli"
 Documentation = "https://github.com/rwgb/proxmox.cli/blob/main/README.md"
 Repository = "https://github.com/rwgb/proxmox.cli"
+Changelog = "https://github.com/rwgb/proxmox.cli/blob/main/CHANGELOG.md"
 "Bug Tracker" = "https://github.com/rwgb/proxmox.cli/issues"
 
 [project.scripts]
@@ -64,10 +65,13 @@ package-dir = {"" = "src"}
 [tool.setuptools.packages.find]
 where = ["src"]
 
+# The version lives in one place: src/proxmox_cli/__init__.py
+[tool.setuptools.dynamic]
+version = {attr = "proxmox_cli.__version__"}
+
 [tool.black]
 line-length = 100
-target-version = ['py38', 'py39', 'py310', 'py311']
-include = '\.pyi?$'
+target-version = ["py311"]
 
 [tool.isort]
 profile = "black"
@@ -75,35 +79,15 @@ line_length = 100
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-python_files = ["test_*.py"]
-python_classes = ["Test*"]
-python_functions = ["test_*"]
-addopts = "-v --cov=src/proxmox_cli --cov-report=term-missing"
+addopts = "--cov=proxmox_cli --cov-report=term-missing"
+xfail_strict = true
 
 [tool.mypy]
-python_version = "3.8"
-warn_return_any = true
+python_version = "3.11"
 warn_unused_configs = true
-disallow_untyped_defs = true
+check_untyped_defs = true
 
-[tool.bumpversion]
-current_version = "0.5.0"
-commit = true
-tag = true
-tag_name = "v{new_version}"
-message = "chore: bump version from {current_version} to {new_version}"
-
-[[tool.bumpversion.files]]
-filename = "pyproject.toml"
-search = 'version = "{current_version}"'
-replace = 'version = "{new_version}"'
-
-[[tool.bumpversion.files]]
-filename = "setup.py"
-search = 'version="{current_version}"'
-replace = 'version="{new_version}"'
-
-[[tool.bumpversion.files]]
-filename = "src/proxmox_cli/__init__.py"
-search = '__version__ = "{current_version}"'
-replace = '__version__ = "{new_version}"'
+# proxmoxer ships no type information
+[[tool.mypy.overrides]]
+module = "proxmoxer.*"
+ignore_missing_imports = true

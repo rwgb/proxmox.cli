@@ -3,7 +3,7 @@
 import click
 
 from proxmox_cli.commands.helpers import get_proxmox_client
-from proxmox_cli.utils.output import print_error, print_json, print_success, print_table
+from proxmox_cli.utils.output import print_error, print_json, print_table
 
 
 @click.group()
@@ -165,7 +165,7 @@ def template_info(ctx, vmid, node):
 
         # Parse disk configuration
         disks = []
-        total_disk_size = 0
+        total_disk_size: float = 0
         for key, value in config.items():
             if key.startswith(("scsi", "sata", "ide", "virtio")) and key[-1].isdigit():
                 disk_info = {"interface": key, "config": value}

@@ -4,7 +4,7 @@ import click
 
 from proxmox_cli.client import ProxmoxClient
 from proxmox_cli.config import Config
-from proxmox_cli.utils.output import print_error, print_success, print_table
+from proxmox_cli.utils.output import print_error
 
 
 @click.group()
@@ -21,7 +21,7 @@ def list_backups(ctx, node, storage):
     """List all backups."""
     try:
         config = Config(ctx.obj.get("config_path"))
-        client = ProxmoxClient(
+        ProxmoxClient(
             host=ctx.obj.get("host") or config.get("proxmox.host"),
             user=ctx.obj.get("user") or config.get("proxmox.user"),
             password=ctx.obj.get("password"),

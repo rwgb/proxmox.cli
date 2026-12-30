@@ -205,7 +205,7 @@ class ProxmoxClient:
             vms: Optional list of VM IDs
             storages: Optional list of storage IDs
         """
-        delete_data = {"delete": 1}
+        delete_data: Dict[str, Any] = {"delete": 1}
         if vms:
             delete_data["vms"] = ",".join(str(vm) for vm in vms)
         if storages:

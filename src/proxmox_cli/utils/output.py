@@ -2,7 +2,7 @@
 
 import json
 from enum import Enum
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from rich.console import Console
 from rich.table import Table
@@ -22,7 +22,7 @@ console = Console()
 
 
 def format_output(
-    data: Any, format: OutputFormat = OutputFormat.TABLE, headers: List[str] = None
+    data: Any, format: OutputFormat = OutputFormat.TABLE, headers: Optional[List[str]] = None
 ) -> str:
     """Format output data according to specified format.
 
@@ -53,7 +53,7 @@ def format_output(
         return str(data)
 
 
-def print_table(data: List[Dict[str, Any]], title: str = None) -> None:
+def print_table(data: List[Dict[str, Any]], title: Optional[str] = None) -> None:
     """Print data as a rich table.
 
     Args:

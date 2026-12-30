@@ -21,42 +21,31 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 make install-dev
 ```
 
-## Code Style
+## Before You Start
 
-This project uses:
-- **Black** for code formatting
-- **isort** for import sorting
-- **flake8** for linting
-- **mypy** for type checking
+[BACKLOG.md](../BACKLOG.md) is the ranked list of what comes next. For anything that isn't on it,
+open an issue first so it can be ranked.
 
-Run formatting:
+## Checks
+
 ```bash
-make format
+make format   # black and isort
+make lint     # black, isort, flake8 and mypy, as CI runs them
+make test     # pytest with coverage
 ```
 
-Run linting:
-```bash
-make lint
-```
+CI runs the same checks on Python 3.11 to 3.15, and also builds and installs the package.
 
-## Testing
-
-Run tests with:
-```bash
-make test
-```
-
-Write tests for new features in the `tests/` directory.
+Tests never contact a Proxmox server. Use the `run` and `fake` fixtures in `tests/conftest.py` to
+check what a command sends and prints. A test marked `xfail` is a known bug from the backlog, so
+remove the marker when you fix it.
 
 ## Pull Request Process
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Make your changes
-4. Run tests and linting
-5. Commit your changes (`git commit -m 'Add amazing feature'`)
-6. Push to the branch (`git push origin feature/amazing-feature`)
-7. Open a Pull Request
+1. Fork the repository, or create a branch if you have access. `main` accepts changes only through pull requests.
+2. Keep to one backlog item per pull request, and take it off the list in the same change.
+3. Add tests, and a line under **Unreleased** in `CHANGELOG.md`.
+4. Open the pull request. It can be merged once the `ci-ok` check is green.
 
 ## Commit Messages
 

@@ -54,7 +54,7 @@ def parse_size(size_str: str) -> Optional[int]:
     return int(value) * multiplier
 
 
-def format_size(bytes: int) -> str:
+def format_size(bytes: float) -> str:
     """Format bytes to human-readable size.
 
     Args:
