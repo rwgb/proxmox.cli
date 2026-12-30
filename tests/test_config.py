@@ -1,9 +1,5 @@
 """Tests for configuration management."""
 
-from pathlib import Path
-
-import pytest
-
 from proxmox_cli.config import Config
 
 

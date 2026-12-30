@@ -218,8 +218,8 @@ proxmox-cli token create user@pve mytoken \
 
 Options:
 - `--privsep/--no-privsep`: Enable privilege separation (default: enabled)
-  - With privsep: Token has same permissions as user
-  - Without privsep: Token needs separate ACL permissions
+  - With privsep: the token needs its own ACL entries, and can never do more than its user is allowed to
+  - Without privsep: the token has all of the user's permissions
 - `--expire`: Token expiration date (Unix epoch)
 - `--comment`: Token description
 

@@ -1,7 +1,5 @@
 """Tests for utility functions."""
 
-import pytest
-
 from proxmox_cli.utils.helpers import (
     format_size,
     format_uptime,
